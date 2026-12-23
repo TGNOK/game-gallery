@@ -1,0 +1,13 @@
+.addbox{width:min(660px,94vw);max-height:88vh;padding:28px;border:1px solid #262e4f;border-radius:20px;background:#121833;color:#f6f1e7;color-scheme:dark;font:15px/1.5 -apple-system,"SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.addbox::backdrop{background:rgba(3,5,12,.72)}
+.addbox h2{margin:0;font-size:26px}.addbox p{margin:0}.addbox .s{color:#b9bfd6}
+.addbox .hd,.addbox .ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.addbox button{min-height:44px;padding:0 18px;border:1px solid #3a4468;border-radius:22px;background:transparent;color:#f6f1e7;font:inherit;cursor:pointer}.addbox button:hover{border-color:#b9bfd6;background:transparent}
+.addbox button.go2{border-color:transparent;background:#f6f1e7;color:#070b18;font-weight:600}.addbox button:disabled{opacity:.5}
+.addbox button[aria-pressed=true]{border-color:#f6f1e7;background:#f6f1e7;color:#070b18}
+.addbox .x{border:0;padding:0 8px}
+.addbox form{display:flex;gap:8px;margin:18px 0 12px}
+.addbox input{flex:1;min-width:0;width:auto;height:52px;padding:0 16px;border:1px solid #3a4468;border-radius:12px;background:#0b1022;color:#f6f1e7;font:inherit;font-size:18px}
+.addbox .hit{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border:0;border-radius:12px;text-align:left}.addbox .hit:hover{background:#1a2246}.addbox .hit[aria-pressed=true]{background:#222b50;color:#f6f1e7}
+.addbox .hit img,.addbox .hit i{flex:0 0 48px;width:48px;height:64px;border-radius:6px;object-fit:cover;background:#262e4f}.addbox .hit span{flex:1;min-width:0}.addbox .hit b{display:block;font-size:17px}.addbox .hit small{display:block;font-size:14px;color:#b9bfd6}.addbox .hit em{font-style:normal;font-size:14px;color:#b9bfd6;white-space:nowrap}
+.addbox .pick{margin-top:14px;padding-top:18px;border-top:1px solid #262e4f}.addbox .ops2{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}

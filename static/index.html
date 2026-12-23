@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Game Gallery</title>
+<script src="/api/ui.js"></script>
+<script src="/i18n.js"></script>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/add.css">
+</head>
+<body>
+<header id="nav" class="nav">
+<a class="brand" href="#/" data-brand translate="no">Game Gallery</a>
+<nav aria-label="主导航">
+<a href="#/" data-page="future" title="未来的冒险">远方</a>
+<a href="#/journey" data-page="past" title="冒险记录">旅途</a>
+<a href="#/me" data-page="me" title="统计">我</a>
+</nav>
+<div class="nav-end"><a id="edit" class="edit" href="/edit.html" aria-label="编辑">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" fill="#101014" stroke="#3d4258" stroke-width="2.4"/><circle id="editArc" cx="24" cy="24" r="20" stroke="#f5c451" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 125.7" transform="rotate(-90 24 24)"/><path d="M17 31 L18.2 26.4 L28.4 16.2 A2.1 2.1 0 0 1 31.6 19.4 L21.4 29.6 Z M26.4 18.4 L29.6 21.6" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/><circle id="editDot" cx="39" cy="9" r="6" fill="#ff7a59" stroke="#070b18" stroke-width="2.4" hidden/></svg>
+</a></div>
+</header>
+<main id="app"><p class="loading">正在打开画廊…</p></main>
+<div id="toast" role="status"></div>
+<script src="/add.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

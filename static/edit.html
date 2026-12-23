@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>编辑</title>
+<script src="/api/ui.js"></script>
+<script src="/i18n.js"></script>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="stylesheet" href="/edit.css">
+<link rel="stylesheet" href="/add.css">
+</head>
+<body>
+<header class="top">
+<strong>编辑模式</strong>
+<label class="find"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7.6" cy="7.6" r="5.4"/><path d="M11.8 11.8L16 16"/></svg><input id="q" type="text" aria-label="搜索游戏" placeholder="搜索游戏" autocomplete="off"><kbd>⌘K</kbd></label>
+<button id="addBtn">添加游戏</button>
+<button id="undo">撤销 <kbd>⌘Z</kbd></button>
+<a class="go" id="done" href="/">完成</a>
+</header>
+<div class="body">
+<nav id="tabs" aria-label="视图"></nav>
+<main id="main"></main>
+<aside id="side" aria-label="游戏详情"></aside>
+</div>
+<div id="toast" role="status"></div>
+<script src="/add.js"></script>
+<script src="/edit.js"></script>
+</body>
+</html>

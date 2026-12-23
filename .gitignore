@@ -1,0 +1,9 @@
+# Your library, credentials and backups. Never commit these.
+data/
+backups/
+mac/app-name.txt
+
+__pycache__/
+*.pyc
+*.tmp
+.DS_Store
