@@ -2,7 +2,13 @@
 
 [中文说明](README.zh-CN.md)
 
-A private gallery for the games you have played, are playing and are waiting for. It runs on your own Mac or Windows PC, reads your play history from Steam, PlayStation and Nintendo, and keeps everything in plain JSON files.
+**Turn the games you have played into a gallery of your own.**
+
+Your play history is scattered across Steam, PlayStation and Nintendo, and none of them shows the whole picture. Game Gallery reads them into one record: what you finished, where you earned a platinum, how long you spent, how you scored it and what you thought at the time.
+
+It is meant to feel like an album rather than a spreadsheet. Day to day you see large posters, a wall of covers and a timeline. When something needs sorting, there is a separate edit mode.
+
+The app and your data stay on your own Mac or Windows PC. There is no account to create, no ads and no tracking.
 
 ![Ahead: upcoming games](docs/ahead.jpg)
 
@@ -12,14 +18,45 @@ A private gallery for the games you have played, are playing and are waiting for
 
 The games and covers in these screenshots are made up.
 
-## What it does
+## Three pages
 
-- **Ahead**: upcoming games on a one-year timeline. Release dates update from IGDB.
-- **Journey**: what you are playing now, plus a searchable log of everything you have finished.
-- **Me**: a wall of your covers, lifetime hours and value, favorite genres, monthly history and scores.
-- **Edit mode**: a separate workspace for sorting, bulk edits, merging duplicates, custom covers and saved filters.
-- Interface in English or Chinese. Game titles have their own language setting.
-- Full backup and restore as a single zip, without your platform credentials.
+**Ahead: the games you are waiting for**
+- Large posters for what is coming next, each with a countdown.
+- A one-year timeline that shows which months are busiest.
+- Release dates follow IGDB, so delays show up too.
+
+**Journey: what you are playing and what you have played**
+- Current games come first, with quick notes on where you are and how long you have played.
+- The adventure log holds everything you have played. Search it, sort by score, hours or date, and filter by genre or platform.
+- Every game has its own page with your score, review, hours per platform, trophies and notes.
+
+**Me: what all those years add up to**
+- A wall of covers where favorites and long playthroughs appear larger.
+- Lifetime hours, platinum count and an estimated library value at launch prices, growing along a timeline.
+- Your most played genres, the traits that draw you in, monthly history, platforms and score spread.
+
+## Edit mode
+
+All the housekeeping happens here, away from the display pages.
+
+- Newly imported games wait in **To sort** and only appear in the gallery once you have filed them.
+- Sort, multi-select and bulk edit as in a table, with keyboard shortcuts and undo.
+- Likely duplicates and mismatches are flagged, and you decide whether to merge them.
+- Each game shows what information is missing. Click an item to jump to the field.
+- Change the card cover and the page banner separately, from online results or your own files.
+- Define your own genres and traits, and save the filters you use often.
+
+## Sync and backup
+
+- Play history is read automatically every 30 days. You can also sync at any time and choose which platforms to include.
+- Syncing never changes your reviews, your scores or a status you set by hand.
+- Hours on different platforms are added together. For each platform, the larger of the recorded and hand-entered hours counts.
+- IGDB fills in covers, release dates and genres. Some launch prices come from Steam, and you can enter the rest. Values are shown in Chinese yuan.
+- A backup is made every day and the last 30 are kept. You can also export a single zip and move it between Mac and Windows.
+
+## Languages
+
+The interface is available in English and Chinese. Game titles have their own setting, so you can use an English interface with Chinese titles.
 
 ## Requirements
 
