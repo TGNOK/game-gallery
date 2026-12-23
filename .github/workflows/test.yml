@@ -1,0 +1,42 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tests/smoke.py
+      - run: ./windows/test-window.ps1
+        shell: powershell
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-window
+          path: window.png
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/smoke.py
+      - name: Build, install and open the app
+        run: |
+          bash Install.command
+          for i in $(seq 60); do curl -fs http://127.0.0.1:8765/api/version && break; sleep 1; done
+          curl -fs http://127.0.0.1:8765/api/version
+          sleep 6
+          screencapture -x window.png || true
+          osascript -e 'tell application id "com.tgnok.gallery" to quit'
+          sleep 5
+          ! curl -fs --max-time 3 http://127.0.0.1:8765/api/version
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-window
+          path: window.png
+          if-no-files-found: ignore

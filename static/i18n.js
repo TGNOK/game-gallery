@@ -56,7 +56,7 @@ window.UI_LANG=lang;window.BRAND=window.BRAND||'Game Gallery';
 document.documentElement.lang=lang==='en'?'en':'zh-CN';
 const CJK=/[\u4e00-\u9fff「」《》，。、：（）＋]/,table=LANGS[lang];
 // 名字、评价、笔记是用户自己的内容，标了 data-raw 的地方不翻译
-const brand=()=>document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=window.BRAND);
+const brand=()=>{document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=window.BRAND);if(!/Mac|iP/.test(navigator.platform))document.querySelectorAll('kbd').forEach(e=>e.textContent=e.textContent.replace('⌘','Ctrl+'))};
 if(!table){window.tr=s=>s;document.addEventListener('DOMContentLoaded',brand);return}
 // 后面跟着「月、日、款、小时」这类单位的空位只收数字，免得把前半句也吞进去
 const UNIT=/^\s*(年|月|日|天|款|个|条|场|次|分|小时|位)/;
