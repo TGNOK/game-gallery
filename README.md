@@ -4,59 +4,95 @@
 
 **Turn the games you have played into a gallery of your own.**
 
-Your play history is scattered across Steam, PlayStation and Nintendo, and none of them shows the whole picture. Game Gallery reads them into one record: what you finished, where you earned a platinum, how long you spent, how you scored it and what you thought at the time.
+![Me: the cover wall](docs/en/me.jpg)
 
-It is meant to feel like an album rather than a spreadsheet. Day to day you see large posters, a wall of covers and a timeline. When something needs sorting, there is a separate edit mode.
+Your play history is scattered across Steam, PlayStation and Nintendo, but the late nights and the endings you didn't want to reach all belong to the same person. Game Gallery brings them together: what you played, how long you stayed, how you scored it and what you wrote at the time.
 
-The app and your data stay on your own Mac or Windows PC. There is no account to create, no ads and no tracking.
+There are three pages. **Ahead** is what you are waiting for, **Journey** is the road you are on and the roads behind you, and **Me** is what it all adds up to. Housekeeping lives in a separate edit mode, out of the way.
 
-![Ahead: upcoming games](docs/ahead.jpg)
-
-| Journey | Me | Edit mode |
-|---|---|---|
-| ![Journey](docs/journey.jpg) | ![Me](docs/me.jpg) | ![Edit mode](docs/edit.jpg) |
+The app and your data stay on your own Mac or Windows PC. There is no account to create.
 
 The games and covers in these screenshots are made up.
 
-## Three pages
+## Ahead: the adventures still to come
 
-**Ahead: the games you are waiting for**
-- Large posters for what is coming next, each with a countdown.
-- A one-year timeline that shows which months are busiest.
-- Release dates follow IGDB, so delays show up too.
+![Ahead](docs/en/ahead.jpg)
 
-**Journey: what you are playing and what you have played**
-- Current games come first, with quick notes on where you are and how long you have played.
-- The adventure log holds everything you have played. Search it, sort by score, hours or date, and filter by genre or platform.
-- Every game has its own page with your score, review, hours per platform, trophies and notes.
+The first thing you see is what is about to begin.
 
-**Me: what all those years add up to**
-- A wall of covers where favorites and long playthroughs appear larger.
-- Lifetime hours, platinum count and an estimated library value at launch prices, growing along a timeline.
-- Your most played genres, the traits that draw you in, monthly history, platforms and score spread.
+- **Posters**: up to three games releasing in the next 30 days, each with a countdown. When nothing is close, it picks three you own or planned but haven't started, and changes them every day.
+- **Platform of the month**: if one platform leads the posters, it says so: "Looks like a Nintendo month".
+- **The year ahead**: a horizontal timeline of every dated game, with a note on which month is busiest.
+- **Ready when you are**: games that are already out and only need you to press start.
+- **Next year, date to be announced** and **Someday, maybe**: the further away a game is, the smaller its cover.
 
-## Edit mode
+Use **Add game** to search for anything you want to play. With IGDB connected, release dates update by themselves, delays included.
 
-All the housekeeping happens here, away from the display pages.
+![The year ahead](docs/en/timeline.jpg)
 
-- Newly imported games wait in **To sort** and only appear in the gallery once you have filed them.
-- Sort, multi-select and bulk edit as in a table, with keyboard shortcuts and undo.
-- Likely duplicates and mismatches are flagged, and you decide whether to merge them.
-- Each game shows what information is missing. Click an item to jump to the field.
-- Change the card cover and the page banner separately, from online results or your own files.
-- Define your own genres and traits, and save the filters you use often.
+## Journey: the road you are on, and the roads behind you
+
+![Journey](docs/en/journey.jpg)
+
+**On the road** holds what you are playing now. Pick a game to update its hours, mark that you played today or jot down where you are. It takes a few seconds and you never leave the page.
+
+The **Adventure log** holds everything you have played, year by year. Search it, filter by genre, platform, status or score, and sort by last played, score, hours or first played. Games you scored 90 or higher get a gold frame.
+
+![Adventure log](docs/en/log.jpg)
+
+## A page for every game
+
+![A game's page](docs/en/game.jpg)
+
+Open any game to find the keepsake of that adventure: a large banner, your score, hours and status, whether you earned the platinum, and when you first played.
+
+Below are your review and your play notes. Each note keeps the date and how many hours in you were, so you can look back and see how you got to the end.
+
+## Me: this is what made me
+
+This page is less about how much you played and more about what kind of player you are.
+
+**The cover wall.** Favorites and long playthroughs appear larger. Scatter them, gather them or group them by genre, and hover over a cover to see which game it is.
+
+**Hours and value.** Your lifetime hours and library value grow together along a timeline, then turn into days and nights spent and worlds visited. Values are shown in Chinese yuan.
+
+![Lifetime hours and value](docs/en/worth.jpg)
+
+**Your favorite genre.** Each genre is a planet, and the longer you played, the larger it is. Select one to see your highest-scored game in it.
+
+![Favorite genres](docs/en/genres.jpg)
+
+**What draws you in.** Story, open worlds, shooting, puzzles: one pie chart shows what really pulls you into a game.
+
+**Have you been making time for games?** Each quarter becomes part of a mountain range, with the game you played most marked on the peaks.
+
+![Hours by quarter](docs/en/years.jpg)
+
+**Months, platforms and scores.** See your most dedicated month this year, where your time goes, and whether you score generously or strictly. In the score spread, every star is a game.
+
+![Score spread](docs/en/scores.jpg)
+
+## Edit mode: quiet housekeeping
+
+![Edit mode](docs/en/edit.jpg)
+
+Select the pencil in the top right. If you are looking at a game, it opens that game's editor.
+
+- **To sort**: newly synced games arrive here and only join the gallery once you file them. Games you played but haven't scored wait here too.
+- **Conflicts**: duplicates and mismatches are listed, and you decide whether to merge or keep them apart.
+- **Missing info**: shows what each game still lacks. Select an item to jump to the field.
+- **Bulk edits**: select several games to change status or genre, merge or delete. Undo if you slip.
+- **Covers**: change the card cover and the page banner separately, from online results or your own files.
+- **Genres and traits**: add and rename your own, and save the filters you use often.
+- **Two language settings**: the interface and the game titles are set separately, so an English interface can show Chinese titles.
 
 ## Sync and backup
 
 - Play history is read automatically every 30 days. You can also sync at any time and choose which platforms to include.
 - Syncing never changes your reviews, your scores or a status you set by hand.
 - Hours on different platforms are added together. For each platform, the larger of the recorded and hand-entered hours counts.
-- IGDB fills in covers, release dates and genres. Some launch prices come from Steam, and you can enter the rest. Values are shown in Chinese yuan.
-- A backup is made every day and the last 30 are kept. You can also export a single zip and move it between Mac and Windows.
-
-## Languages
-
-The interface is available in English and Chinese. Game titles have their own setting, so you can use an English interface with Chinese titles.
+- IGDB fills in covers, release dates and genres. Some launch prices come from Steam, and you can enter the rest.
+- A backup is made every day and the last 30 are kept. You can also export a single zip, without your platform credentials, and move it between Mac and Windows.
 
 ## Requirements
 
