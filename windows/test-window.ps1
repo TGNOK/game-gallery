@@ -16,6 +16,8 @@ $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds
 $img = New-Object Drawing.Bitmap $b.Width, $b.Height
 [Drawing.Graphics]::FromImage($img).CopyFromScreen(0, 0, 0, 0, $img.Size)
 $img.Save("$root\window.png")
+$m = New-Object IO.MemoryStream; $img.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
+$t = [Convert]::ToBase64String($m.ToArray()); for ($i = 0; $i -lt $t.Length; $i += 4000) { "IMG:" + $t.Substring($i, [Math]::Min(4000, $t.Length - $i)) }
 $edge = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -like '*GameGallery*' -and $_.CommandLine -notlike '*--type=*' }
 if (-not $edge) { throw 'app window did not open' }
 $w = Get-Process -Id $edge.ProcessId

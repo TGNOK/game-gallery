@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md)
 
-A private gallery for the games you have played, are playing and are waiting for. It runs on your own Mac, reads your play history from Steam, PlayStation and Nintendo, and keeps everything in plain JSON files.
+A private gallery for the games you have played, are playing and are waiting for. It runs on your own Mac or Windows PC, reads your play history from Steam, PlayStation and Nintendo, and keeps everything in plain JSON files.
 
 ![Ahead: upcoming games](docs/ahead.jpg)
 
@@ -23,11 +23,11 @@ The games and covers in these screenshots are made up.
 
 ## Requirements
 
-- macOS 11 or later
+- macOS 11 or later, or Windows 10 or 11
 - Python 3.9 or later. No packages to install.
-- Xcode Command Line Tools, only for building the Mac app. The installer prompts you if they are missing.
+- On a Mac, Xcode Command Line Tools for building the app. The installer prompts you if they are missing.
 
-## Install
+## Install on a Mac
 
 ```bash
 git clone https://github.com/TGNOK/game-gallery.git
@@ -40,6 +40,18 @@ This builds a small native app on your Mac and puts it in Applications. The app 
 To use your browser instead, run `bash Start.command` and open http://127.0.0.1:8765.
 
 If you downloaded a zip, macOS may block double-clicking the `.command` files. Running them with `bash` in Terminal, as above, works.
+
+## Install on Windows
+
+1. Choose **Code → Download ZIP** above and extract it to a folder you will keep.
+2. Double-click `Install.bat`. If Python is missing, it offers to install the official version.
+3. Open **Game Gallery** from the desktop or the Start menu.
+
+The gallery opens in its own window, using Microsoft Edge with a separate profile. Closing the window also stops the server. If you move the folder, run `Install.bat` again.
+
+If Windows shows a SmartScreen warning, it is because the file came from the internet and is not signed. Choose More info → Run anyway if you trust it. To use your default browser instead, run `Start.bat`.
+
+To uninstall, delete the two shortcuts, the folder, and `%LOCALAPPDATA%\GameGallery`. The folder holds your data, so export a backup first if you want to keep it.
 
 ## Connect your platforms
 
@@ -56,17 +68,18 @@ PlayStation and Nintendo have no official API for this. The app uses the same en
 
 ## Your data
 
-- Everything is in `data/`. Credentials are in `data/credentials.json`, readable only by your user account.
+- Everything is in `data/`. Credentials are in `data/credentials.json`, readable only by your user account on a Mac. On Windows it has the same permissions as the folder it is in, so keep that inside your user folder.
 - `data/` and `backups/` are ignored by Git. Never commit or share them.
 - The server listens on `127.0.0.1` only and has no login. Do not expose it to the internet.
 
 ## Development
 
-`server.py` is the whole backend and uses only the standard library. `static/` is plain HTML, CSS and JavaScript with no build step. `mac/main.m` is the Mac window.
+`server.py` is the whole backend and uses only the standard library. `static/` is plain HTML, CSS and JavaScript with no build step. `mac/main.m` is the Mac window and `windows/launch.pyw` opens the Windows one.
 
 - The interface is written in Chinese; `static/i18n.js` translates it. To add a language, add a table there.
 - `GALLERY_PORT=9000 python3 server.py` runs a second copy on another port.
-- To name your app something else, put the name in `mac/app-name.txt` and run the installer again.
+- `python3 tests/smoke.py` checks the backend. GitHub runs it on Windows and macOS after every push.
+- To name your Mac app something else, put the name in `mac/app-name.txt` and run the installer again.
 
 ## License
 
