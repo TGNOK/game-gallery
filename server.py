@@ -1,7 +1,7 @@
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
-import base64, hashlib, io, json, secrets, shutil, subprocess, threading, time, re, unicodedata, uuid, sys, webbrowser, os, zipfile
+import base64, hashlib, io, json, mimetypes, secrets, shutil, subprocess, threading, time, re, unicodedata, uuid, sys, webbrowser, os, zipfile
 from datetime import datetime, timedelta, timezone
 
 ROOT=Path(__file__).resolve().parent
@@ -24,6 +24,10 @@ LOCK=threading.RLock()
 SYNC_LOCK=threading.Lock()
 PORT=int(os.environ.get('GALLERY_PORT') or 8765)
 CURL=shutil.which('curl') or '/usr/bin/curl'
+WIN=os.name=='nt'
+HIDE={'creationflags':0x08000000} if WIN else {}   # Windows 上不弹出黑色命令行窗口
+# Windows 的注册表可能把 .js 记成纯文本，浏览器会拒绝运行，所以写死
+for ext,kind in (('.js','text/javascript'),('.css','text/css'),('.png','image/png'),('.webp','image/webp')): mimetypes.add_type(kind,ext)
 BRAND='Game Gallery'
 VERSION=str(int(Path(__file__).stat().st_mtime))   # 启动文件用它判断运行中的是不是旧版
 state={}
@@ -36,7 +40,12 @@ def write(path,value):
     DATA.mkdir(mode=0o700,exist_ok=True)
     temp.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
     temp.chmod(0o600)
-    temp.replace(path)
+    for left in range(20,-1,-1):
+        try: return temp.replace(path)
+        except PermissionError:
+            # Windows 上文件正被读取或被杀毒软件扫描时，稍等再换
+            if not WIN or not left: raise
+            time.sleep(.05)
 def games(): return read(DB,[])
 def number(v):
     try: return float(v or 0)
@@ -73,7 +82,7 @@ def request(url,headers=None,body=None,form=None,redirect=True):
         cfg+=['header = "Content-Type: application/json"','data = '+q(json.dumps(body))]
     if form is not None:
         cfg+=['header = "Content-Type: application/x-www-form-urlencoded"','data = '+q(urlencode(form))]
-    result=subprocess.run([CURL,'--config','-'],input='\n'.join(cfg).encode(),capture_output=True,timeout=35)
+    result=subprocess.run([CURL,'--config','-'],input='\n'.join(cfg).encode(),capture_output=True,timeout=35,**HIDE)
     if result.returncode: raise ValueError('网络请求失败，请确认网络连接。')
     raw,_,status=result.stdout.rpartition(b'\n')
     if not status.startswith(b'2'): raise ValueError('服务返回 HTTP '+status.decode(errors='replace')+'，请检查授权或稍后重试。')
@@ -107,8 +116,8 @@ def psn_auth(c):
     if not c.get('psnNpsso'): raise ValueError('请先连接 PlayStation 登录授权。')
     params={'access_type':'offline','client_id':'09515159-7237-4370-9b40-3806e67c0891','redirect_uri':'com.scee.psxandroid.scecompcall://redirect','response_type':'code','scope':'psn:mobile.v2.core psn:clientapp'}
     url=SONY+'/authorize?'+urlencode(params)
-    cfg='url = '+json.dumps(url)+'\nheader = '+json.dumps('Cookie: npsso='+c['psnNpsso'])+'\nsilent\nshow-error\nmax-time = 30\ndump-header = "-"\noutput = "/dev/null"'
-    r=subprocess.run([CURL,'--config','-'],input=cfg.encode(),capture_output=True,timeout=35)
+    cfg='url = '+json.dumps(url)+'\nheader = '+json.dumps('Cookie: npsso='+c['psnNpsso'])+'\nsilent\nshow-error\nmax-time = 30\ndump-header = "-"\noutput = "'+('NUL' if WIN else '/dev/null')+'"'
+    r=subprocess.run([CURL,'--config','-'],input=cfg.encode(),capture_output=True,timeout=35,**HIDE)
     match=re.search(r'^location:\s*(.*)$',r.stdout.decode(errors='replace'),re.I|re.M)
     code=parse_qs(urlparse(match.group(1).strip()).query).get('code',[''])[0] if match else ''
     if not code: raise ValueError('PSN 登录授权已失效，请重新获取 NPSSO。')
@@ -298,7 +307,7 @@ def igdb_search(c,token,query):
     headers={'Client-ID':c['igdbClient'],'Authorization':'Bearer '+token,'Content-Type':'text/plain'}
     clause='search '+json.dumps(query,ensure_ascii=False)+'; fields name,cover.image_id,artworks.image_id,first_release_date,release_dates.human,release_dates.date,release_dates.platform,version_parent,alternative_names.name; limit 50;'
     cfg='url = "https://api.igdb.com/v4/games"\nsilent\nshow-error\nfail\nmax-time = 25\n'+'\n'.join('header = '+json.dumps(k+': '+v) for k,v in headers.items())+'\ndata = '+json.dumps(clause,ensure_ascii=False)
-    try: return json.loads(subprocess.check_output([CURL,'--config','-'],input=cfg.encode(),stderr=subprocess.DEVNULL,timeout=30))
+    try: return json.loads(subprocess.check_output([CURL,'--config','-'],input=cfg.encode(),stderr=subprocess.DEVNULL,timeout=30,**HIDE))
     finally: time.sleep(.28)
 def igdb_cover(c,token,g):
     queries=igdb_queries(g); names={fold(q) for q,_ in queries}
@@ -573,7 +582,7 @@ def save_cover(game_id,data,wide=False):
 def igdb_query(c,token,endpoint,clause):
     headers={'Client-ID':c['igdbClient'],'Authorization':'Bearer '+token,'Content-Type':'text/plain'}
     cfg='url = "https://api.igdb.com/v4/'+endpoint+'"\nsilent\nshow-error\nfail\nmax-time = 25\n'+'\n'.join('header = '+json.dumps(k+': '+v) for k,v in headers.items())+'\ndata = '+json.dumps(clause,ensure_ascii=False)
-    try: return json.loads(subprocess.check_output([CURL,'--config','-'],input=cfg.encode(),stderr=subprocess.DEVNULL,timeout=30))
+    try: return json.loads(subprocess.check_output([CURL,'--config','-'],input=cfg.encode(),stderr=subprocess.DEVNULL,timeout=30,**HIDE))
     finally: time.sleep(.28)
 IGDB_IMG='https://images.igdb.com/igdb/image/upload/'
 EDITION=re.compile(r"\s*[-–—:]?\s*(director'?s cut|definitive edition|complete edition|deluxe edition|game of the year( edition)?|goty( edition)?|remastered|ultimate edition|enhanced edition|legacy edition|windows edition|legacy|\(f2p\))\s*$",re.I)
@@ -730,7 +739,11 @@ def schedule():
                 price_sync()
         except Exception as e: print('[定时任务] '+type(e).__name__+'：'+str(e),flush=True)
         time.sleep(3600)
+class Server(ThreadingHTTPServer):
+    allow_reuse_address=not WIN   # Windows 上打开它会让两个后台同时占用一个端口
+    daemon_threads=True
 class Handler(SimpleHTTPRequestHandler):
+    extensions_map={**SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript','.css':'text/css'}
     def __init__(self,*args,**kwargs): super().__init__(*args,directory=str(ROOT/'static'),**kwargs)
     def log_message(self,*args): pass
     def end_headers(self):
@@ -744,7 +757,7 @@ class Handler(SimpleHTTPRequestHandler):
             # 页面最先读到语言和名字，避免先闪一下别的语言
             a=read(APP,{}); b=('window.UI_LANG='+json.dumps(a.get('uiLang',''))+';window.BRAND='+json.dumps(a.get('brand') or BRAND)+';').encode()
             self.send_response(200); self.send_header('Content-Type','text/javascript; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(b))); self.end_headers(); return self.wfile.write(b)
-        if path=='/api/version': return self.reply({'version':VERSION if ROOT.exists() else 'moved'})
+        if path=='/api/version': return self.reply({'version':VERSION if ROOT.exists() else 'moved','pid':os.getpid()})
         if path=='/api/types': return self.reply(types())
         if path in ('/api/search','/api/covers'):
             q=parse_qs(urlparse(self.path).query)
@@ -866,15 +879,19 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as e: return self.reply({'error':str(e) if isinstance(e,ValueError) else '操作失败'},400)
 if __name__=='__main__':
     DATA.mkdir(mode=0o700,exist_ok=True)
-    server=ThreadingHTTPServer(('127.0.0.1',PORT),Handler)
+    for out in (sys.stdout,sys.stderr):
+        if hasattr(out,'reconfigure'): out.reconfigure(encoding='utf-8',errors='replace')
+    server=Server(('127.0.0.1',PORT),Handler)
     threading.Thread(target=schedule,daemon=True).start()
     print('Game Gallery: http://127.0.0.1:'+str(PORT),flush=True)
     if '--open' in sys.argv: threading.Timer(.5,lambda:webbrowser.open('http://127.0.0.1:'+str(PORT))).start()
     if '--app' in sys.argv:
-        # 由「游戏画廊」应用启动：应用退出（包括意外退出）后自己也结束。
+        # 由应用启动：应用退出（包括意外退出）后自己也结束。
         parent=os.getppid()
         def follow():
-            while os.getppid()==parent: time.sleep(2)
+            if WIN: sys.stdin.buffer.read()   # 启动程序结束时，这根管道会自动断开
+            else:
+                while os.getppid()==parent: time.sleep(2)
             with LOCK: os._exit(0)
         threading.Thread(target=follow,daemon=True).start()
     server.serve_forever()

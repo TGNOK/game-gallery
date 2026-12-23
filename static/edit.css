@@ -1,5 +1,5 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;height:100vh;display:flex;flex-direction:column;font:13px/1.45 -apple-system,"SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:#1d1d1f;background:#fff}
+body{margin:0;height:100vh;display:flex;flex-direction:column;font:13px/1.45 -apple-system,"SF Pro Text","Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:#1d1d1f;background:#fff}
 h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:#0058b8;text-decoration:none}kbd{font:inherit;font-size:12px;color:#5f5f66}
 :focus-visible{outline:2px solid #0071e3;outline-offset:1px}
 .soft{color:#5f5f66}

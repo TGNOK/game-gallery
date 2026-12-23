@@ -1,4 +1,4 @@
-.addbox{width:min(660px,94vw);max-height:88vh;padding:28px;border:1px solid #262e4f;border-radius:20px;background:#121833;color:#f6f1e7;color-scheme:dark;font:15px/1.5 -apple-system,"SF Pro Text","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.addbox{width:min(660px,94vw);max-height:88vh;padding:28px;border:1px solid #262e4f;border-radius:20px;background:#121833;color:#f6f1e7;color-scheme:dark;font:15px/1.5 -apple-system,"SF Pro Text","Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
 .addbox::backdrop{background:rgba(3,5,12,.72)}
 .addbox h2{margin:0;font-size:26px}.addbox p{margin:0}.addbox .s{color:#b9bfd6}
 .addbox .hd,.addbox .ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
